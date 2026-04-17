@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For You ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: black;
+      color: white;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .screen {
+      display: none;
+      height: 100vh;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 20px;
+    }
+
+    .active {
+      display: flex;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .yes { background: #ff4d6d; color: white; }
+    .no { background: gray; position: absolute; }
+
+    .typing {
+      border-right: 2px solid white;
+      white-space: nowrap;
+      overflow: hidden;
+      width: 0;
+      animation: typing 4s steps(40, end) forwards, blink 1s infinite;
+    }
+
+    @keyframes typing {
+      to { width: 100%; }
+    }
+
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- Intro -->
+<div class="screen active" id="s1">
+  <h1 class="typing">Hey Girl...</h1>
+</div>
+
+<div class="screen" id="s2">
+  <p>I didn’t expect this… but you slowly became important to me.</p>
+</div>
+
+<div class="screen" id="s3">
+  <p>
+    Some days you're soft…  
+    some days you're distant…  
+    but I like every version of you.
+  </p>
+</div>
+
+<!-- Quiz 1 -->
+<div class="screen" id="q1">
+  <h2>Small question 😄</h2>
+  <p>Who thinks about you the most?</p>
+  <button onclick="nextScreen()">Me</button>
+  <button onclick="nextScreen()">Still me</button>
+</div>
+
+<!-- Quiz 2 -->
+<div class="screen" id="q2">
+  <h2>One more 👀</h2>
+  <p>Who smiles randomly because of you?</p>
+  <button onclick="nextScreen()">Me</button>
+  <button onclick="nextScreen()">Obviously me</button>
+</div>
+
+<!-- Quiz 3 -->
+<div class="screen" id="q3">
+  <h2>Last one 😌</h2>
+  <p>Who is trying this hard just for you?</p>
+  <button onclick="nextScreen()">Me</button>
+  <button onclick="nextScreen()">Only me</button>
+</div>
+
+<!-- Emotional -->
+<div class="screen" id="s4">
+  <p>
+    Jokes apart…  
+    what I feel for you isn’t random.  
+    It’s calm… real… and it stayed.
+  </p>
+</div>
+
+<div class="screen" id="s5">
+  <p>
+    I’m not perfect…  
+    but when it comes to you,  
+    I know my feelings are.
+  </p>
+</div>
+
+<!-- Proposal -->
+<div class="screen" id="final">
+  <h2>Girl… will you be mine? 💍❤️</h2>
+  <button class="yes" onclick="alert('You just made me the happiest person ❤️')">Yes 💖</button>
+  <button class="no" id="noBtn">No</button>
+</div>
+
+<!-- Music -->
+<audio autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-love.mp3">
+</audio>
+
+<script>
+  let screens = ["s1","s2","s3","q1","q2","q3","s4","s5","final"];
+  let current = 0;
+
+  setTimeout(nextScreen, 4000);
+
+  function nextScreen() {
+    document.getElementById(screens[current]).classList.remove("active");
+    current++;
+    if(current < screens.length){
+      document.getElementById(screens[current]).classList.add("active");
+    }
+  }
+
+  setInterval(() => {
+    if(current < screens.length - 1){
+      nextScreen();
+    }
+  }, 5000);
+
+  // Running No button
+  const noBtn = document.getElementById("noBtn");
+  noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * window.innerWidth;
+    const y = Math.random() * window.innerHeight;
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  });
+</script>
+
+</body>
+</html>
